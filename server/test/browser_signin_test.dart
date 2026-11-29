@@ -119,6 +119,7 @@ void main() {
       expect(r.headers['content-type'], startsWith('text/html'));
       expect(r.headers['cache-control'], 'no-store');
       expect(r.headers['x-frame-options'], 'DENY');
+      expect(r.headers['referrer-policy'], 'same-origin');
       expect(r.headers['content-security-policy'], contains("frame-ancestors 'none'"));
       final html = await r.readAsString();
       expect(html, contains('Allow Len on Linux to sync?'));

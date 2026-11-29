@@ -372,7 +372,10 @@ Response _page(int status, String title, String body, {String? nonce}) {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'no-store',
       'x-frame-options': 'DENY',
-      'referrer-policy': 'no-referrer',
+      // Not `no-referrer`: Fetch sends `Origin: null` on form POSTs from a
+      // `no-referrer` page, which `_sameOrigin` rejects. `same-origin` still
+      // strips `Referer` on cross-origin hand-over navigations.
+      'referrer-policy': 'same-origin',
       'content-security-policy':
           "default-src 'none'; style-src 'unsafe-inline'; "
           "script-src ${nonce == null ? "'none'" : "'nonce-$nonce'"}; "
